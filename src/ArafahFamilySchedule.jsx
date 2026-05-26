@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 
 const schedule = [
   {
@@ -551,7 +550,6 @@ const surahs = [
 export default function ArafahFamilySchedule() {
   const [activeSection, setActiveSection] = useState("fajr");
   const [expandedItems, setExpandedItems] = useState({});
-  const navigate = useNavigate();
 
   const toggleItem = (key) => {
     setExpandedItems(prev => ({ ...prev, [key]: !prev[key] }));
@@ -565,24 +563,19 @@ export default function ArafahFamilySchedule() {
       background: "#0d0d0d",
       minHeight: "100vh",
       color: "#e8dcc8",
-      maxWidth: "100%",
+      maxWidth: "100%", overflowX: "hidden",
     }}>
       {/* Header */}
       <div style={{
         background: "linear-gradient(180deg, #001a0a 0%, #0d0d0d 100%)",
-        padding: "32px 20px 24px",
+        padding: "max(32px, env(safe-area-inset-top)) 20px 24px",
         textAlign: "center",
         borderBottom: "1px solid #4caf5033",
-        position: "sticky",
+        className: "sticky-header", position: "sticky",
         top: 0,
         zIndex: 100,
         backdropFilter: "blur(10px)",
       }}>
-        <button onClick={() => navigate("/")} style={{
-          background: "none", border: "none", color: "#4caf50",
-          fontSize: "12px", fontFamily: "sans-serif", letterSpacing: "1px",
-          cursor: "pointer", marginBottom: "8px", opacity: 0.7,
-        }}>← Back</button>
         <div style={{ fontSize: "11px", letterSpacing: "4px", color: "#4caf50", marginBottom: "6px", fontFamily: "sans-serif" }}>
           ٩ ذو الحجة
         </div>
@@ -598,7 +591,7 @@ export default function ArafahFamilySchedule() {
         overflowX: "auto",
         padding: "0",
         borderBottom: "1px solid #2a2a2a",
-        scrollbarWidth: "none",
+        scrollbarWidth: "none", WebkitOverflowScrolling: "touch",
         background: "#111",
       }}>
         {schedule.map(s => (
@@ -687,7 +680,7 @@ export default function ArafahFamilySchedule() {
                         width: "100%",
                         background: isOpen ? activeData.accent + "10" : "transparent",
                         border: "none",
-                        padding: "16px 4px",
+                        padding: "16px 4px", minHeight: "56px",
                         textAlign: "left",
                         cursor: "pointer",
                         display: "flex",
@@ -729,7 +722,7 @@ export default function ArafahFamilySchedule() {
                           lineHeight: "2.0",
                           color: "#f5e6c8",
                           marginBottom: "12px",
-                          direction: "rtl",
+                          direction: "rtl", wordBreak: "break-word", overflowWrap: "break-word",
                           fontFamily: "'Traditional Arabic', 'Arial Unicode MS', Georgia, serif",
                         }}>
                           {item.arabic}
@@ -797,7 +790,7 @@ export default function ArafahFamilySchedule() {
         right: 0,
         background: "#111",
         borderTop: "1px solid #2a2a2a",
-        padding: "12px 16px",
+        padding: "12px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))",
         zIndex: 50,
       }}>
         <details>
@@ -849,7 +842,7 @@ export default function ArafahFamilySchedule() {
           </div>
         </details>
       </div>
-      <div style={{ height: "80px" }} />
+      <div style={{ height: "max(80px, calc(80px + env(safe-area-inset-bottom)))" }} />
     </div>
   );
 }
